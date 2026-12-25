@@ -1,0 +1,12 @@
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 21px var(--font-heading);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.logo img {
+  border-radius: 9px;
+}
