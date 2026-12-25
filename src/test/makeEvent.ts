@@ -24,6 +24,7 @@ export function makeEvent(changes: Partial<HourglassEvent> = {}): HourglassEvent
     start: at("2026-12-20T03:00Z"),
     end: at("2027-01-04T12:00Z"),
     dailyLogin: false,
+    picture: null,
     ...changes,
   };
 }

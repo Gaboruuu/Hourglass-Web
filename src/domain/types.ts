@@ -13,6 +13,7 @@ export interface ApiEvent {
   start_date: string;
   expiry_date: string;
   daily_login: number | boolean | null;
+  background_url: string | null;
 }
 
 /** The one shape every screen uses, for limited and recurring events. Times are UTC milliseconds. */
@@ -27,6 +28,8 @@ export interface HourglassEvent {
   start: number;
   end: number;
   dailyLogin: boolean;
+  /** Address of the event's own picture. Recurring events have none, they use the site's files. */
+  picture: string | null;
   description?: string;
 }
 

@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { EventPicture } from "@/components/EventPicture";
 import { LoadStatus } from "@/components/LoadStatus";
 import { GAME_NAMES } from "@/data/games";
 import { buildEvents } from "@/domain/events";
@@ -35,6 +36,7 @@ export function EventsPage() {
             <ul>
               {group.events.map((event) => (
                 <li key={event.key}>
+                  <EventPicture event={event} className={styles.picture} />
                   <span>
                     <strong>{event.name}</strong>
                     <br />

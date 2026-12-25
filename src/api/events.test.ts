@@ -55,7 +55,7 @@ describe("fetchEvents", () => {
 
 test("skips invalid events and keeps the rest, without unused fields", () => {
   const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-  const event = { ...makeApiEvent(), background_url: "https://example.com/a.png" };
+  const event = { ...makeApiEvent(), game_name: "Genshin Impact" };
   expect(parseEvents([null, "x", { event_id: "1" }, event])).toEqual([makeApiEvent()]);
   expect(warn).toHaveBeenCalledWith("Skipped 3 invalid events");
 });

@@ -11,6 +11,7 @@ export const makeApiEvent = (changes: Partial<ApiEvent> = {}): ApiEvent => ({
   start_date: dayFromNow(-5),
   expiry_date: dayFromNow(10),
   daily_login: 0,
+  background_url: null,
   ...changes,
 });
 

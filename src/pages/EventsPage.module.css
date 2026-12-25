@@ -15,7 +15,6 @@
 
 .group li {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 16px;
   padding: 10px 0;
@@ -23,10 +22,29 @@
   font-variant-numeric: tabular-nums;
 }
 
+.picture {
+  flex-shrink: 0;
+  width: 128px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+}
+
 .group li > :last-child {
+  margin-left: auto;
   flex-shrink: 0;
 }
 
 .muted {
   color: var(--text-muted);
+}
+
+@media (max-width: 800px) {
+  .picture {
+    width: 88px;
+  }
+
+  .group li > :last-child {
+    width: 82px;
+    text-align: right;
+  }
 }

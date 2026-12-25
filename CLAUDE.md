@@ -29,6 +29,7 @@ Needs Node 24 (`.nvmrc`): `nvm use 24.24.0`.
 - Tests in `src/domain/` run once per visitor timezone (Bucharest, New York, Tokyo). All other tests run once, in jsdom.
 - Events load once in `EventsProvider`; read them with `useEvents()`. Tests must mock `fetch`, never call the real backend.
 - Hash routes (`/#/event/359`), because GitHub Pages can't route paths.
+- Pictures: always use `EventPicture`. Limited events load `background_url` from Game8 until the pictures are hosted by us (HG-79); the switch and the backups are in `src/data/art.ts`. Files in `public/art/` come from `python scripts/prepare-art.py`.
 - `localStorage` can be blocked: always wrap it in `try`.
 - TypeScript stays at 6.0 until `typescript-eslint` supports newer versions.
 - `VITE_` variables end up in the public site. Never put a secret in one.

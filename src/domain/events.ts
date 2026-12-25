@@ -26,13 +26,16 @@ export function fromApi(event: ApiEvent, region: Region): HourglassEvent | null 
     start: serverTime(startDay, RESET_HOUR, region),
     end,
     dailyLogin: Boolean(event.daily_login),
+    // Browsers don't load http pictures on an https page
+    picture: event.background_url?.startsWith("https://") ? event.background_url : null,
   };
 }
 
 export function recurringEvents(region: Region, now: number): HourglassEvent[] {
   return RECURRING_EVENTS.map(({ schedule, ...event }) => {
     const period = currentPeriod(schedule, region, now);
-    return { ...event, ...period, key: doneKey(event.id, period.end, region), kind: "recurring", dailyLogin: false };
+    const key = doneKey(event.id, period.end, region);
+    return { ...event, ...period, key, kind: "recurring", dailyLogin: false, picture: null };
   });
 }
 

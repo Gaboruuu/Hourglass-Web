@@ -72,6 +72,7 @@ const pickFields = (event: ApiEvent): ApiEvent => ({
   start_date: event.start_date,
   expiry_date: event.expiry_date,
   daily_login: event.daily_login,
+  background_url: typeof event.background_url === "string" ? event.background_url : null,
 });
 
 /** The list from the last visit, or null if there is none or it can't be read. */

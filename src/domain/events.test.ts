@@ -11,6 +11,7 @@ const api = (changes: Partial<ApiEvent> = {}): ApiEvent => ({
   start_date: "2026-12-20",
   expiry_date: "2027-01-10",
   daily_login: 1,
+  background_url: "https://example.com/a.webp",
   ...changes,
 });
 
@@ -24,6 +25,7 @@ test("turns an API event into a site event", () => {
     start: at("2026-12-20T03:00Z"),
     end: at("2027-01-10T03:00Z"),
     dailyLogin: true,
+    picture: "https://example.com/a.webp",
   });
 });
 
@@ -34,6 +36,11 @@ test.each([
   ["an end before the start", { expiry_date: "2026-12-01" }],
 ])("skips an event with %s", (_, changes) => {
   expect(fromApi(api(changes), "europe")).toBeNull();
+});
+
+test("ignores a picture that isn't an https address", () => {
+  expect(fromApi(api({ background_url: "http://example.com/a.webp" }), "europe")?.picture).toBeNull();
+  expect(fromApi(api({ background_url: null }), "europe")?.picture).toBeNull();
 });
 
 test("keeps an event until its reset, not until midnight", () => {
