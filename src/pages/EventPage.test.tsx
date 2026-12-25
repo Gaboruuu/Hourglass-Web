@@ -66,6 +66,26 @@ test("the keyboard is on the same event after Back", async () => {
   await waitFor(() => expect(screen.getByRole("link", { name: /^Other.+Genshin/ })).toHaveFocus());
 });
 
+test("Back returns to the scroll position, even if the scroll event didn't arrive", async () => {
+  const user = userEvent.setup();
+  let position = 0;
+  vi.spyOn(window, "scrollY", "get").mockImplementation(() => position);
+  vi.spyOn(window, "scrollTo").mockImplementation(((_: number, top: number) => {
+    position = top;
+  }) as typeof window.scrollTo);
+  window.location.hash = "#/?show=events";
+  render(<App />);
+  await screen.findByRole("heading", { name: "Other" });
+  await user.click(screen.getAllByRole("button", { name: "Timeline" })[0]!);
+  const link = await screen.findByRole("link", { name: /^Other.+Genshin/ });
+  position = 600;
+  await user.click(link);
+  await heading("Other");
+  expect(position).toBe(0);
+  history.back();
+  await waitFor(() => expect(position).toBe(600));
+});
+
 test("changing a filter goes back to the list with it", async () => {
   const user = userEvent.setup();
   window.location.hash = "#/event/1";

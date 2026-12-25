@@ -75,8 +75,12 @@ export function useScrollAndFocus(main: RefObject<HTMLElement | null>) {
       saved[page] = window.scrollY;
     };
     remember();
-    window.addEventListener("scroll", remember, { passive: true });
-    return () => window.removeEventListener("scroll", remember);
+    // A scroll event can arrive late on a busy page, so also look right before the page can change
+    const moments = ["scroll", "click", "popstate"];
+    for (const moment of moments) window.addEventListener(moment, remember, { capture: true, passive: true });
+    return () => {
+      for (const moment of moments) window.removeEventListener(moment, remember, { capture: true });
+    };
   }, [page, type]);
 
   // The link or button that was pressed is gone now, and the keyboard would start again at the top
