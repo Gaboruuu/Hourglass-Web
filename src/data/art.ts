@@ -30,8 +30,8 @@ export interface Crop {
  * The name would show behind our own title.
  */
 const GAME8_CROPS: Partial<Record<GameId, Crop>> = {
-  zzz: { top: 0.09, bottom: 0.4, side: 0.04, focus: 0.33 },
-  wuwa: { top: 0.03, bottom: 0.31, side: 0.03, focus: 0.58 },
+  zzz: { top: 0.09, bottom: 0.4, side: 0.04, focus: 0.75 },
+  wuwa: { top: 0.05, bottom: 0.31, side: 0.03, focus: 0.58 },
   hsr: { top: 0.02, bottom: 0.24, side: 0.01, focus: 0.5 },
 };
 
