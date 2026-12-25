@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## What this is
 
-The read-only web version of Hourglass (gacha game event tracker). It uses the backend from the sibling `Hourglass` repository and will be published at `hourglass.gaborgabriel.com` with GitHub Pages.
+The read-only web version of Hourglass (gacha game event tracker). It uses the backend from the sibling `Hourglass` repository and is published at `hourglass.gaborgabriel.com` with GitHub Pages.
 
 - `docs/` and `design/` are gitignored and exist only on the maintainer's computer. Never commit them.
 - Plan, steps and open decisions: `docs/plans/web-v1.md`. Each step is built only on the user's go.
@@ -37,6 +37,12 @@ Needs Node 24 (`.nvmrc`): `nvm use 24.24.0`.
 - `localStorage` can be blocked: use `readStorage` and `writeStorage`.
 - TypeScript stays at 6.0 until `typescript-eslint` supports newer versions.
 - `VITE_` variables end up in the public site. Never put a secret in one.
+
+## Publishing
+
+- `.github/workflows/site.yml` checks every push and publishes `main`. **A push to `main` goes live**, so run all checks before it.
+- The address and HTTPS are set in the repository's Pages settings, so there's no `CNAME` file.
+- `public/preview.png` (link previews) comes from `python scripts/make-preview.py`.
 
 ## Git
 

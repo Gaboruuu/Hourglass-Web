@@ -26,7 +26,7 @@ export function EventPage() {
   useEffect(() => {
     if (!name) return;
     const title = document.title;
-    document.title = `${name} · ${title}`;
+    document.title = `${name} · Hourglass`;
     return () => {
       document.title = title;
     };
