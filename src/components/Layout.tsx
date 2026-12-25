@@ -3,6 +3,7 @@ import { Outlet } from "react-router";
 import { buildEvents } from "@/domain/events";
 import { countByGame } from "@/domain/filters";
 import { MINUTE } from "@/domain/time";
+import { useDone } from "@/state/done";
 import { useEvents } from "@/state/events";
 import { useFilters } from "@/state/filters";
 import type { PageData } from "@/state/page";
@@ -24,6 +25,7 @@ export function Layout() {
   const { theme, toggleTheme } = useTheme();
   const [region, setRegion] = useRegion();
   const [collapsed, setCollapsed] = useSidebarCollapsed();
+  const { done, toggleDone } = useDone();
   const [sheetOpen, setSheetOpen] = useState(false);
   const main = useRef<HTMLElement>(null);
   const now = useNow(MINUTE);
@@ -65,7 +67,7 @@ export function Layout() {
         <Sidebar {...controls} collapsed={collapsed} onCollapsedChange={setCollapsed} />
         <div className={styles.page}>
           <main ref={main} className={styles.main} tabIndex={-1}>
-            <Outlet context={{ events, now } satisfies PageData} />
+            <Outlet context={{ events, now, done, toggleDone } satisfies PageData} />
           </main>
           <Footer />
         </div>

@@ -1,28 +1,21 @@
+import { CardsView } from "@/components/CardsView";
+import { Countdown, countdownLabel } from "@/components/Countdown";
 import { EventPicture } from "@/components/EventPicture";
 import { LoadStatus } from "@/components/LoadStatus";
 import { SearchField } from "@/components/SearchField";
 import { GAME_NAMES } from "@/data/games";
-import { filterEvents, groupByDay, groupByDeadline, NO_FILTERS } from "@/domain/filters";
+import { filterEvents, groupByDay, NO_FILTERS } from "@/domain/filters";
 import { summarize } from "@/domain/summary";
-import { formatCountdown, formatDay, hasStarted, nextMoment } from "@/domain/time";
+import { formatDay } from "@/domain/time";
 import { useFilters } from "@/state/filters";
 import { usePageData } from "@/state/page";
 import styles from "./EventsPage.module.css";
 
-// "Mark as done" comes with the cards
-const DONE: ReadonlySet<string> = new Set();
-
 export function EventsPage() {
-  const { events: allEvents, now } = usePageData();
+  const { events: allEvents, now, done } = usePageData();
   const { filters, view, setFilters } = useFilters();
   const events = allEvents && filterEvents(allEvents, filters);
-  const summary = events && summarize(events, DONE, now);
-
-  // Plain lists until the cards and the timeline are built
-  const groups =
-    view === "cards"
-      ? groupByDeadline(events ?? [], DONE, now)
-      : groupByDay(events ?? [], now).map(({ day, events }) => ({ title: formatDay(day), events }));
+  const summary = events && summarize(events, done, now);
 
   return (
     <>
@@ -45,27 +38,27 @@ export function EventsPage() {
           Clear filters
         </button>
       )}
-      {groups.map((group) => (
-        <section key={group.title} className={styles.group}>
-          <h2>{group.title}</h2>
-          <ul>
-            {group.events.map((event) => (
-              <li key={event.key}>
+      {events && view === "cards" && <CardsView events={events} />}
+      {/* A plain list until the timeline is built */}
+      {events &&
+        view === "timeline" &&
+        groupByDay(events, now).map(({ day, events }) => (
+          <section key={day} className={styles.group}>
+            <h2>{formatDay(day)}</h2>
+            {events.map((event) => (
+              <article key={event.key}>
                 <EventPicture event={event} className={styles.picture} />
-                <span>
-                  <strong>{event.name}</strong>
-                  <br />
+                <div>
+                  <h3>{event.name}</h3>
                   <span className={styles.muted}>{GAME_NAMES[event.game]}</span>
-                </span>
-                <span>
-                  {!hasStarted(event, now) ? "Starts" : event.kind === "recurring" ? "Resets" : "Ends"} in{" "}
-                  {formatCountdown(nextMoment(event, now) - now)}
-                </span>
-              </li>
+                </div>
+                <p>
+                  {countdownLabel(event, now)} <Countdown event={event} now={now} />
+                </p>
+              </article>
             ))}
-          </ul>
-        </section>
-      ))}
+          </section>
+        ))}
     </>
   );
 }

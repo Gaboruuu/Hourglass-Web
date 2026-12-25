@@ -7,6 +7,9 @@ export interface PageData {
   events: HourglassEvent[] | null;
   /** Updated every minute. */
   now: number;
+  /** Keys of the events marked as done. */
+  done: ReadonlySet<string>;
+  toggleDone: (key: string) => void;
 }
 
 export const usePageData = () => useOutletContext<PageData>();

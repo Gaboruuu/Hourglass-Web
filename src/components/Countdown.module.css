@@ -1,0 +1,20 @@
+.countdown {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.none {
+  color: inherit;
+}
+
+/* On a picture, the parent replaces these two colours */
+.soon {
+  color: var(--countdown-soon, var(--soon));
+}
+
+.urgent {
+  color: var(--countdown-urgent, var(--urgent));
+}
