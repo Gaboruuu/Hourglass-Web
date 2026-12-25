@@ -34,6 +34,7 @@ Needs Node 24 (`.nvmrc`): `nvm use 24.24.0`.
 - An event that isn't in the list (ended, old link) is loaded alone by `useEvent()`.
 - Hash routes (`/#/event/359`), because GitHub Pages can't route paths.
 - Pictures: always use `EventPicture`. Limited events load `background_url` from the database until the pictures are hosted by us (HG-79); the switch and the backups are in `src/data/art.ts`. `DATABASE_PICTURE_CROPS` there cuts off their logo, frame and text. `UNUSABLE_PICTURES` lists events that always get the backup. Files in `public/art/` come from `python scripts/prepare-art.py`.
+- `DevelopmentNotice` is the "not finished yet" popup, once per visit (`sessionStorage`). Remove it from `App` when the site is finished.
 - `localStorage` can be blocked: use `readStorage` and `writeStorage`.
 - TypeScript stays at 6.0 until `typescript-eslint` supports newer versions.
 - `VITE_` variables end up in the public site. Never put a secret in one.

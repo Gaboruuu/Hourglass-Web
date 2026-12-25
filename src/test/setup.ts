@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import { afterEach, beforeEach } from "vitest";
+import { rememberNotice } from "@/state/notice";
 
 // jsdom has no dialogs that open and no screen size. The real ones are checked in the browser
 HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
@@ -17,6 +18,9 @@ window.ResizeObserver ??= class {
   unobserve() {}
   disconnect() {}
 };
+
+// The "in development" notice has its own tests, and would be in the way in the others
+beforeEach(rememberNotice);
 
 afterEach(() => {
   cleanup();

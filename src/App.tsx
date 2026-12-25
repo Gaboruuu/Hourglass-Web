@@ -1,4 +1,5 @@
 import { HashRouter, Navigate, Route, Routes } from "react-router";
+import { DevelopmentNotice } from "@/components/DevelopmentNotice";
 import { Layout } from "@/components/Layout";
 import { EventPage } from "@/pages/EventPage";
 import { EventsPage } from "@/pages/EventsPage";
@@ -8,6 +9,7 @@ import { EventsProvider } from "@/state/EventsProvider";
 export function App() {
   return (
     <EventsProvider>
+      <DevelopmentNotice />
       <HashRouter>
         <Routes>
           <Route element={<Layout />}>
