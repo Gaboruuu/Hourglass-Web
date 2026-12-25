@@ -1,0 +1,220 @@
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.tools button {
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 13px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tools button:hover {
+  border-color: var(--primary);
+}
+
+.tools button[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Dates, always in view while scrolling */
+
+.dates {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 38px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.dates span {
+  position: absolute;
+  top: 9px;
+  color: var(--text-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.dates .today {
+  top: 8px;
+  padding: 1px 7px;
+  background: var(--urgent);
+  color: var(--on-urgent);
+  border-radius: 6px;
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+
+.plot {
+  position: relative;
+  padding: 4px 0;
+}
+
+.week,
+.now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.now {
+  width: 2px;
+  margin-left: -1px;
+  background: var(--urgent);
+}
+
+.game {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 0 7px;
+}
+
+.game img {
+  border-radius: 6px;
+}
+
+.game h2 {
+  font-size: 17px;
+}
+
+.game span {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Bars */
+
+.row {
+  position: relative;
+  height: 46px;
+}
+
+.bar {
+  position: absolute;
+  top: 5px;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  background: color-mix(in srgb, var(--game) 30%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--game) 65%, var(--surface));
+  border-radius: 9px;
+}
+
+.bar:hover {
+  border-color: var(--text);
+}
+
+.upcoming {
+  background: color-mix(in srgb, var(--game) 13%, var(--surface));
+  border-style: dashed;
+}
+
+.done {
+  opacity: 0.45;
+}
+
+.done h3 {
+  text-decoration: line-through;
+}
+
+.startsBefore {
+  border-left-width: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.endsAfter {
+  border-right-width: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.picture {
+  flex-shrink: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px 0 0 8px;
+}
+
+.startsBefore .picture {
+  border-radius: 0;
+}
+
+.picture > * {
+  height: 100%;
+}
+
+.label {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 0 9px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.label h3 {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Beside the bar, the background keeps the lines of the weeks from running through the text */
+.right,
+.left,
+.wrapLeft {
+  position: absolute;
+  background: var(--bg);
+}
+
+.right {
+  left: 100%;
+  margin-left: 2px;
+}
+
+.left,
+.wrapLeft {
+  right: 100%;
+  margin-right: 2px;
+}
+
+/* These run on past the end of the bar */
+.over,
+.wrapOver {
+  z-index: 1;
+}
+
+.wrapOver h3,
+.wrapLeft h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

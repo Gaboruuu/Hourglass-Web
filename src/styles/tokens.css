@@ -11,6 +11,7 @@
   --text-muted: #a3a8b4;
   --soon: #fcd34d;
   --urgent: #fb7185;
+  --on-urgent: #0b0b12;
   --backdrop: rgb(0 0 0 / 67%);
 
   --game-gi: #2dd4bf;
@@ -44,5 +45,6 @@
   --text-muted: #56637a;
   --soon: #92400e;
   --urgent: #be123c;
+  --on-urgent: #ffffff;
   --backdrop: rgb(15 23 42 / 55%);
 }

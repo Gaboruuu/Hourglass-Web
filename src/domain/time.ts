@@ -1,4 +1,4 @@
-import type { HourglassEvent, Region } from "./types";
+import type { HourglassEvent, Period, Region } from "./types";
 
 export const MINUTE = 60_000;
 export const HOUR = 60 * MINUTE;
@@ -68,6 +68,9 @@ export function formatTimeLeft(left: number): string {
 export const formatDay = (time: number) =>
   new Date(time).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 
+/** "Fri" */
+export const formatWeekday = (time: number) => new Date(time).toLocaleDateString("en-GB", { weekday: "short" });
+
 /** "Fri 25 Dec, 04:00" */
 export const formatDateTime = (time: number) =>
   new Date(time).toLocaleString("en-GB", {
@@ -82,4 +85,16 @@ export const formatDateTime = (time: number) =>
 export function startOfLocalDay(time: number): number {
   const date = new Date(time);
   return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+}
+
+/** Midnight at the start of every Monday in the period, on the visitor's calendar. */
+export function localMondays({ start, end }: Period): number[] {
+  const date = new Date(startOfLocalDay(start));
+  date.setDate(date.getDate() + ((8 - date.getDay()) % 7));
+  const mondays: number[] = [];
+  // Moves by calendar days, because a week with a clock change isn't 7 x 24 hours
+  for (; date.getTime() < end; date.setDate(date.getDate() + 7)) {
+    if (date.getTime() >= start) mondays.push(date.getTime());
+  }
+  return mondays;
 }

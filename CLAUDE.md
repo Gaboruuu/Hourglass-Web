@@ -28,7 +28,8 @@ Needs Node 24 (`.nvmrc`): `nvm use 24.24.0`.
 - Dates: server times are calculated in UTC from `REGIONS`. Only the "visitor's own timezone" functions in `time.ts` may use local time.
 - Tests in `src/domain/` run once per visitor timezone (Bucharest, New York, Tokyo). All other tests run once, in jsdom.
 - Events load once in `EventsProvider`; `useEvents()` gives the raw list and load status. Tests must mock `fetch`, never call the real backend.
-- Filters and view live in the address (`useFilters()`); region, theme, sidebar size and done events in `localStorage`. `Layout` builds the events once, pages read them with `usePageData()`.
+- Filters and view live in the address (`useFilters()`); region, theme, sidebar size, timeline grouping and done events in `localStorage`. `Layout` builds the events once, pages read them with `usePageData()`.
+- Phone layout is 800px and below, in every stylesheet and in `EventsPage` (which shows `DayList` instead of `Timeline`).
 - Hash routes (`/#/event/359`), because GitHub Pages can't route paths.
 - Pictures: always use `EventPicture`. Limited events load `background_url` from the database until the pictures are hosted by us (HG-79); the switch and the backups are in `src/data/art.ts`. `DATABASE_PICTURE_CROPS` there cuts off their logo, frame and text. Files in `public/art/` come from `python scripts/prepare-art.py`.
 - `localStorage` can be blocked: use `readStorage` and `writeStorage`.
