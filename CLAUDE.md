@@ -1,0 +1,35 @@
+# CLAUDE.md
+
+Guidance for Claude Code when working in this repository.
+
+## What this is
+
+The read-only web version of Hourglass (gacha game event tracker). It uses the backend from the sibling `Hourglass` repository and will be published at `hourglass.gaborgabriel.com` with GitHub Pages.
+
+- `docs/` and `design/` are gitignored and exist only on the maintainer's computer. Never commit them.
+- Plan, steps and open decisions: `docs/plans/web-v1.md`. Each step is built only on the user's go.
+- Approved design: `design/source/concept.template.html`. Build the clickable page with `python design/source/build.py`.
+
+## Commands
+
+Needs Node 24 (`.nvmrc`): `nvm use 24.24.0`.
+
+- `npm run dev`: http://localhost:5173 (fixed port, because the backend's CORS list names it)
+- `npm run typecheck`, `npm run lint`, `npm test` (single run), `npm run test:watch`
+- `npm run build`: type check + production build into `dist/`
+
+## Conventions
+
+- Import with `@/` (`@/state/theme`).
+- Colours only from `src/styles/tokens.css`, never hex values in components. A new token needs a value in both themes.
+- Styles in CSS Modules next to the component. Headings use `--font-heading`, everything else `--font-body`.
+- The theme is `data-theme` on `<html>`, saved as `hourglass-theme`. The inline script in `index.html` uses the same key: change both together.
+- Hash routes (`/#/event/359`), because GitHub Pages can't route paths.
+- `localStorage` can be blocked: always wrap it in `try`.
+- TypeScript stays at 6.0 until `typescript-eslint` supports newer versions.
+- `VITE_` variables end up in the public site. Never put a secret in one.
+
+## Git
+
+- Commits: `type(area): short lowercase line`, no full stop. Types: feat, fix, style, refactor, test, docs, chore. No co-author or "generated with" lines.
+- One branch per plan step, named after its title (`feat/dates-and-events-logic`). Merge into `main` only after the user says it's good.

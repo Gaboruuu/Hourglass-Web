@@ -1,0 +1,37 @@
+/* Every colour in the site comes from here. A new token needs a value in both themes. */
+:root {
+  color-scheme: dark;
+  --bg: #050505;
+  --surface: #121214;
+  --surface-raised: #1c1c21;
+  --border: #2e2e36;
+  --primary: #9ca3f5;
+  --on-primary: #0b0b12;
+  --text: #f3f4f6;
+  --text-muted: #a3a8b4;
+  --soon: #fcd34d;
+  --urgent: #fb7185;
+
+  --game-gi: #2dd4bf;
+  --game-hsr: #a78bfa;
+  --game-zzz: #fb923c;
+  --game-wuwa: #38bdf8;
+  --game-hi3: #f472b6;
+
+  --font-body: "Inter Variable", system-ui, sans-serif;
+  --font-heading: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-raised: #eaeef6;
+  --border: #cfd7e4;
+  --primary: #4f46e5;
+  --on-primary: #ffffff;
+  --text: #1e293b;
+  --text-muted: #56637a;
+  --soon: #92400e;
+  --urgent: #be123c;
+}
