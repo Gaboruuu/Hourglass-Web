@@ -1,0 +1,14 @@
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tags span {
+  padding: 2px 8px;
+  background: var(--tag-background, var(--surface-raised));
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}

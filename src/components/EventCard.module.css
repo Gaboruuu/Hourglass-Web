@@ -1,0 +1,205 @@
+.onPicture {
+  --tag-background: var(--picture-button);
+  --countdown-soon: var(--picture-soon);
+  --countdown-urgent: var(--picture-urgent);
+
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  /* Also behind the picture, so the rounded corners have no light edge */
+  background: var(--picture-shade);
+  color: var(--picture-text);
+}
+
+.onPicture img {
+  border-radius: 6px;
+}
+
+.onPicture .background {
+  position: absolute;
+  inset: 0;
+}
+
+.onPicture .background img {
+  border-radius: 0;
+}
+
+/* Makes the text readable on any picture */
+.onPicture .background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 22%, var(--picture-shade) 88%);
+}
+
+.onPicture .text {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.onPicture .muted {
+  color: var(--picture-text-muted);
+}
+
+.onPicture button:not([aria-pressed="true"]) {
+  background: var(--picture-button);
+  border-color: var(--picture-border);
+}
+
+.onPicture button:hover {
+  border-color: var(--picture-text);
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.banner h2,
+.card h3,
+.deadline h3 {
+  overflow-wrap: anywhere;
+}
+
+.card h3,
+.deadline h3 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Banner */
+
+.banner {
+  min-height: 360px;
+  border-radius: 18px;
+}
+
+.banner .text {
+  padding: 26px;
+  padding-right: 180px;
+}
+
+.game {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.banner h2 {
+  margin: 8px 0;
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.05;
+}
+
+.big {
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.3;
+}
+
+.banner > button {
+  position: absolute;
+  right: 22px;
+  bottom: 24px;
+}
+
+/* Picture card */
+
+.card {
+  height: 100%;
+  min-height: 205px;
+  border-radius: 14px;
+}
+
+.card .text {
+  padding: 48px 62px 13px 13px;
+}
+
+.card p > :last-child:not(:first-child) {
+  font-size: 20px;
+}
+
+.corners {
+  position: absolute;
+  z-index: 1;
+  inset: 10px 10px auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.corners > :last-child {
+  justify-content: flex-end;
+}
+
+.card > button {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+
+/* Fades everything except the button, so undoing stays easy to find */
+.done :is(.background, .corners, .text) {
+  opacity: 0.55;
+}
+
+.done .background img {
+  filter: grayscale(1);
+}
+
+.done h3 {
+  text-decoration: line-through;
+}
+
+/* Next deadlines */
+
+.deadline {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 80px;
+  padding-right: 11px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.deadline > div:not(.thumbnail) {
+  padding: 8px 0;
+}
+
+.thumbnail {
+  position: relative;
+  align-self: stretch;
+}
+
+/* Out of the flow, so a tall picture doesn't stretch the row */
+.thumbnail img {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 800px) {
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    min-height: 330px;
+  }
+
+  .banner .text {
+    padding: 60px 20px 0;
+  }
+
+  .banner > button {
+    position: relative;
+    inset: auto;
+    margin: 12px 20px 20px;
+  }
+}

@@ -1,7 +1,7 @@
 import { fireEvent, render } from "@testing-library/react";
 import { existsSync } from "node:fs";
 import { expect, test } from "vitest";
-import { eventPictures, gameIcon } from "@/data/art";
+import { cropFor, eventPictures, gameIcon } from "@/data/art";
 import { GAMES } from "@/data/games";
 import { recurringEvents } from "@/domain/events";
 import { makeEvent, NOW } from "@/test/makeEvent";
@@ -23,6 +23,13 @@ test("shows the event's own picture, then the backup when it doesn't load", () =
 test("shows the backup when the event has no picture", () => {
   const { container } = render(<EventPicture event={makeEvent({ picture: null, game: "wuwa" })} />);
   expect(picture(container)).toBe("/art/backups/wuwa.webp");
+});
+
+test("cuts the text off the bottom of a database picture, but not off our own", () => {
+  const event = makeEvent({ picture: REMOTE, game: "zzz" });
+  expect(cropFor(event, REMOTE)?.bottom).toBeGreaterThan(0);
+  expect(cropFor(event, "/art/backups/zzz.webp")).toBeUndefined();
+  expect(cropFor(makeEvent({ picture: REMOTE, game: "gi" }), REMOTE)).toBeUndefined();
 });
 
 test("every picture of our own exists", () => {

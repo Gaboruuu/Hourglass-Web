@@ -19,6 +19,15 @@
   --game-wuwa: #38bdf8;
   --game-hi3: #f472b6;
 
+  /* On top of pictures. The same in both themes, because the picture's shade is always dark */
+  --picture-shade: rgb(0 0 0 / 92%);
+  --picture-text: #ffffff;
+  --picture-text-muted: #d5d8e0;
+  --picture-button: rgb(0 0 0 / 69%);
+  --picture-border: rgb(255 255 255 / 40%);
+  --picture-soon: #fcd34d;
+  --picture-urgent: #fda4af;
+
   --font-body: "Inter Variable", system-ui, sans-serif;
   --font-heading: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
 }

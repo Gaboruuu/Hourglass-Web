@@ -20,14 +20,14 @@ beforeEach(() => {
 
 const open = async () => {
   render(<App />);
-  await screen.findAllByRole("listitem");
+  await screen.findAllByRole("article");
   return within(screen.getByRole("complementary", { name: "View and filters" }));
 };
 const main = () => within(screen.getByRole("main"));
 const names = () =>
   main()
-    .queryAllByRole("listitem")
-    .map((item) => item.querySelector("strong")?.textContent);
+    .queryAllByRole("article")
+    .map((event) => event.querySelector("h2, h3")?.textContent);
 const RECURRING = 11;
 
 test("each filter works alone and all of them combine", async () => {

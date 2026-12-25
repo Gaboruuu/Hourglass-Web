@@ -42,6 +42,7 @@ const PATHS = {
       <path d="M9 4v16M14 10l2 2-2 2" />
     </>
   ),
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   filter: <path d="M4 6h16M7 12h10M10 18h4" />,
 } satisfies Record<string, ReactNode>;
 
