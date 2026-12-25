@@ -27,7 +27,8 @@ Needs Node 24 (`.nvmrc`): `nvm use 24.24.0`.
 - `src/domain/` holds all date and event rules: no React, and never read the clock there. Pass `now` in.
 - Dates: server times are calculated in UTC from `REGIONS`. Only the "visitor's own timezone" functions in `time.ts` may use local time.
 - Tests in `src/domain/` run once per visitor timezone (Bucharest, New York, Tokyo). All other tests run once, in jsdom.
-- Events load once in `EventsProvider`; read them with `useEvents()`. Tests must mock `fetch`, never call the real backend.
+- Events load once in `EventsProvider`; `useEvents()` gives the raw list and load status. Tests must mock `fetch`, never call the real backend.
+- Filters and view live in the address (`useFilters()`); region, theme and sidebar size in `localStorage`. `Layout` builds the events once, pages read them with `usePageData()`.
 - Hash routes (`/#/event/359`), because GitHub Pages can't route paths.
 - Pictures: always use `EventPicture`. Limited events load `background_url` from Game8 until the pictures are hosted by us (HG-79); the switch and the backups are in `src/data/art.ts`. Files in `public/art/` come from `python scripts/prepare-art.py`.
 - `localStorage` can be blocked: always wrap it in `try`.

@@ -1,0 +1,26 @@
+.search {
+  width: 100%;
+  height: 40px;
+  padding: 0 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.search::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.search:hover {
+  border-color: var(--primary);
+}
+
+@media (max-width: 800px) {
+  .search {
+    height: 44px;
+    /* Below 16px, iPhones zoom in when the field is opened */
+    font-size: 16px;
+  }
+}

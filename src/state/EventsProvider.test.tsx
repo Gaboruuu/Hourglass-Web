@@ -2,8 +2,8 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { StrictMode } from "react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { saveEvents } from "@/api/events";
+import { App } from "@/App";
 import { MINUTE } from "@/domain/time";
-import { EventsPage } from "@/pages/EventsPage";
 import { makeApiEvent, respond } from "@/test/makeApiEvent";
 import { EventsProvider } from "./EventsProvider";
 
@@ -22,9 +22,7 @@ afterEach(() => {
 const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
 const showPage = async () => {
   render(
-    <EventsProvider>
-      <EventsPage />
-    </EventsProvider>,
+    <App />,
   );
   await wait(0);
 };
@@ -39,7 +37,7 @@ test("goes from loading to waking up to the events", async () => {
   expect(screen.getByRole("status")).toHaveTextContent("Waking up the server");
   await wait(15_000);
   expect(screen.queryByRole("status")).not.toBeInTheDocument();
-  expect(screen.getByText("Test Event")).toBeInTheDocument();
+  expect(screen.getByText("Test Event", { selector: "li strong" })).toBeInTheDocument();
 });
 
 test("shows the saved list at once, then the new one", async () => {
@@ -47,11 +45,11 @@ test("shows the saved list at once, then the new one", async () => {
   fetchMock.mockImplementation(answerAfter(20_000));
   await showPage();
   await wait(10_000);
-  expect(screen.getByText("Old Event")).toBeInTheDocument();
+  expect(screen.getByText("Old Event", { selector: "li strong" })).toBeInTheDocument();
   expect(screen.queryByRole("status")).not.toBeInTheDocument();
   await wait(10_000);
-  expect(screen.getByText("Test Event")).toBeInTheDocument();
-  expect(screen.queryByText("Old Event")).not.toBeInTheDocument();
+  expect(screen.getByText("Test Event", { selector: "li strong" })).toBeInTheDocument();
+  expect(screen.queryByText("Old Event", { selector: "li strong" })).not.toBeInTheDocument();
 });
 
 test("keeps the saved list and says so when the update fails", async () => {
@@ -60,7 +58,7 @@ test("keeps the saved list and says so when the update fails", async () => {
   await showPage();
   await wait(3_000);
   expect(screen.getByRole("alert")).toHaveTextContent("You're seeing the list from");
-  expect(screen.getByText("Test Event")).toBeInTheDocument();
+  expect(screen.getByText("Test Event", { selector: "li strong" })).toBeInTheDocument();
 });
 
 test("can try again after an error", async () => {
@@ -70,7 +68,7 @@ test("can try again after an error", async () => {
   fetchMock.mockImplementation(respond([makeApiEvent()]));
   fireEvent.click(screen.getByRole("button", { name: "Try again" }));
   await wait(0);
-  expect(screen.getByText("Test Event")).toBeInTheDocument();
+  expect(screen.getByText("Test Event", { selector: "li strong" })).toBeInTheDocument();
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });
 
@@ -93,7 +91,7 @@ test("tries again when the connection is back", async () => {
   fetchMock.mockImplementation(respond([makeApiEvent()]));
   fireEvent(window, new Event("online"));
   await wait(0);
-  expect(screen.getByText("Test Event")).toBeInTheDocument();
+  expect(screen.getByText("Test Event", { selector: "li strong" })).toBeInTheDocument();
 });
 
 test("stops its request when it's removed", async () => {

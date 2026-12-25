@@ -1,56 +1,71 @@
-import { useMemo } from "react";
 import { EventPicture } from "@/components/EventPicture";
 import { LoadStatus } from "@/components/LoadStatus";
+import { SearchField } from "@/components/SearchField";
 import { GAME_NAMES } from "@/data/games";
-import { buildEvents } from "@/domain/events";
-import { groupByDeadline } from "@/domain/filters";
+import { filterEvents, groupByDay, groupByDeadline, NO_FILTERS } from "@/domain/filters";
 import { summarize } from "@/domain/summary";
-import { formatCountdown, hasStarted, MINUTE, nextMoment } from "@/domain/time";
-import { useEvents } from "@/state/events";
-import { useNow } from "@/state/useNow";
+import { formatCountdown, formatDay, hasStarted, nextMoment } from "@/domain/time";
+import { useFilters } from "@/state/filters";
+import { usePageData } from "@/state/page";
 import styles from "./EventsPage.module.css";
 
-// The region choice and "Mark as done" come with the sidebar and the cards
-const REGION = "europe";
+// "Mark as done" comes with the cards
 const DONE: ReadonlySet<string> = new Set();
 
 export function EventsPage() {
-  const { saved } = useEvents();
-  const now = useNow(MINUTE);
-  const events = useMemo(() => (saved ? buildEvents(saved.events, REGION, now) : null), [saved, now]);
+  const { events: allEvents, now } = usePageData();
+  const { filters, view, setFilters } = useFilters();
+  const events = allEvents && filterEvents(allEvents, filters);
   const summary = events && summarize(events, DONE, now);
+
+  // Plain lists until the cards and the timeline are built
+  const groups =
+    view === "cards"
+      ? groupByDeadline(events ?? [], DONE, now)
+      : groupByDay(events ?? [], now).map(({ day, events }) => ({ title: formatDay(day), events }));
 
   return (
     <>
-      <h1>{summary ? summary.title : "Events"}</h1>
-      {summary && (
-        <p className={styles.summary}>
-          {summary.text.map((part) => (typeof part === "string" ? part : part.name)).join("")}
-        </p>
-      )}
+      <div className={styles.top}>
+        <div>
+          <h1>{summary ? summary.title : "Events"}</h1>
+          {summary && (
+            <p className={styles.summary}>
+              {summary.text.map((part) =>
+                typeof part === "string" ? part : <strong key={part.key}>{part.name}</strong>,
+              )}
+            </p>
+          )}
+        </div>
+        <SearchField />
+      </div>
       <LoadStatus />
-      {events &&
-        groupByDeadline(events, DONE, now).map((group) => (
-          <section key={group.title} className={styles.group}>
-            <h2>{group.title}</h2>
-            <ul>
-              {group.events.map((event) => (
-                <li key={event.key}>
-                  <EventPicture event={event} className={styles.picture} />
-                  <span>
-                    <strong>{event.name}</strong>
-                    <br />
-                    <span className={styles.muted}>{GAME_NAMES[event.game]}</span>
-                  </span>
-                  <span>
-                    {!hasStarted(event, now) ? "Starts" : event.kind === "recurring" ? "Resets" : "Ends"} in{" "}
-                    {formatCountdown(nextMoment(event, now) - now)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+      {allEvents && !events?.length && (
+        <button type="button" className={styles.clear} onClick={() => setFilters(NO_FILTERS)}>
+          Clear filters
+        </button>
+      )}
+      {groups.map((group) => (
+        <section key={group.title} className={styles.group}>
+          <h2>{group.title}</h2>
+          <ul>
+            {group.events.map((event) => (
+              <li key={event.key}>
+                <EventPicture event={event} className={styles.picture} />
+                <span>
+                  <strong>{event.name}</strong>
+                  <br />
+                  <span className={styles.muted}>{GAME_NAMES[event.game]}</span>
+                </span>
+                <span>
+                  {!hasStarted(event, now) ? "Starts" : event.kind === "recurring" ? "Resets" : "Ends"} in{" "}
+                  {formatCountdown(nextMoment(event, now) - now)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </>
   );
 }

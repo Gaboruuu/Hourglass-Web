@@ -29,6 +29,11 @@ a {
   color: inherit;
 }
 
+/* The page behind an open panel doesn't scroll */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 img {
   display: block;
   max-width: 100%;

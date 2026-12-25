@@ -23,11 +23,11 @@ test("sends unknown addresses to the events page", () => {
 
 test("switches the theme and remembers it", async () => {
   render(<App />);
-  await userEvent.click(screen.getByRole("button", { name: "Use light theme" }));
+  await userEvent.click(screen.getByRole("button", { name: "Light theme" }));
   expect(document.documentElement.dataset.theme).toBe("light");
   expect(localStorage.getItem(THEME_KEY)).toBe("light");
 
-  await userEvent.click(screen.getByRole("button", { name: "Use dark theme" }));
+  await userEvent.click(screen.getByRole("button", { name: "Dark theme" }));
   expect(document.documentElement.dataset.theme).toBe("dark");
   expect(localStorage.getItem(THEME_KEY)).toBe("dark");
 });
@@ -37,6 +37,6 @@ test("still switches the theme when storage is blocked", async () => {
     throw new Error("blocked");
   });
   render(<App />);
-  await userEvent.click(screen.getByRole("button", { name: "Use light theme" }));
+  await userEvent.click(screen.getByRole("button", { name: "Light theme" }));
   expect(document.documentElement.dataset.theme).toBe("light");
 });

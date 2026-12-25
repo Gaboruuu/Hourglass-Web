@@ -1,0 +1,109 @@
+.controls,
+.games,
+.group {
+  display: grid;
+  gap: 7px;
+}
+
+.heading {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.controls button,
+.controls select {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.controls button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.controls button:hover,
+.controls select:hover {
+  border-color: var(--primary);
+}
+
+.controls button[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.controls img {
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.collapsed .heading,
+.collapsed .count {
+  display: none;
+}
+
+.collapsed button {
+  justify-content: center;
+  padding: 0;
+}
+
+/* Hidden from view only, so screen readers still say it */
+.collapsed .name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.collapsed .games + .heading + .group,
+.collapsed .group + .heading + .group {
+  margin-top: 12px;
+}
+
+@media (max-width: 800px) {
+  .games {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .controls button,
+  .controls select {
+    height: 44px;
+  }
+
+  /* Two lines instead of "Honkai…" twice */
+  .games button {
+    height: 48px;
+    padding: 0 10px;
+    text-align: left;
+    line-height: 1.2;
+  }
+
+  .games .name {
+    white-space: normal;
+  }
+
+  /* Below 16px, iPhones zoom in when the field is opened */
+  .controls select {
+    font-size: 16px;
+  }
+}

@@ -1,41 +1,117 @@
-.header {
+.layout {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+}
+
+.collapsed {
+  grid-template-columns: 73px minmax(0, 1fr);
+}
+
+.page {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 20px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font: 600 21px var(--font-heading);
-  letter-spacing: -0.02em;
-  text-decoration: none;
-}
-
-.logo img {
-  border-radius: 9px;
-}
-
-.button {
-  height: 40px;
-  padding: 0 13px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  cursor: pointer;
-}
-
-.button:hover {
-  border-color: var(--primary);
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100dvh;
 }
 
 .main {
+  flex: 1;
+  width: 100%;
   max-width: 1360px;
   margin: 0 auto;
-  padding: 24px 20px 56px;
+  padding: 24px 28px 56px;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 30;
+  height: 40px;
+  padding: 0 16px;
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 0;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.bar {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page {
+    min-height: calc(100dvh - 61px);
+  }
+
+  .main {
+    padding: 18px 16px 44px;
+  }
+
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bar > a {
+    font-size: 18px;
+  }
+
+  .bar > div {
+    display: flex;
+    gap: 8px;
+  }
+
+  .bar > div > button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  /* On the corner, so the button doesn't grow into the logo on small phones */
+  .badge {
+    position: absolute;
+    top: -5px;
+    right: -6px;
+    min-width: 20px;
+    padding: 0 5px;
+    background: var(--primary);
+    color: var(--on-primary);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: center;
+  }
 }
