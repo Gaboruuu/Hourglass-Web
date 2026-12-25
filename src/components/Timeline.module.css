@@ -126,6 +126,19 @@
   border-style: dashed;
 }
 
+.closed {
+  opacity: 0.55;
+}
+
+.closed img {
+  filter: grayscale(1);
+}
+
+.starts {
+  margin-right: -4px;
+  color: var(--text-muted);
+}
+
 .done {
   opacity: 0.45;
 }

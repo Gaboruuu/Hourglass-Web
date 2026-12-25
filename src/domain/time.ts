@@ -32,6 +32,13 @@ export const serverDate = (time: number, region: Region) =>
 
 export const hasStarted = (event: HourglassEvent, now: number) => event.start <= now;
 
+/** Between two openings, so nobody can play it now. The views show it as disabled. */
+export const isClosed = (event: HourglassEvent, now: number) =>
+  Boolean(event.opensAndCloses) && !hasStarted(event, now);
+
+/** Starts over at its end, without a break. Every other event really ends. */
+export const isReset = (event: HourglassEvent) => event.kind === "recurring" && !event.opensAndCloses;
+
 /** The moment a countdown runs to: the start of an upcoming event, otherwise the end. */
 export const nextMoment = (event: HourglassEvent, now: number) => (hasStarted(event, now) ? event.end : event.start);
 

@@ -35,7 +35,15 @@ export function recurringEvents(region: Region, now: number): HourglassEvent[] {
   return RECURRING_EVENTS.map(({ schedule, ...event }) => {
     const period = currentPeriod(schedule, region, now);
     const key = doneKey(event.id, period.end, region);
-    return { ...event, ...period, key, kind: "recurring", dailyLogin: false, picture: null };
+    return {
+      ...event,
+      ...period,
+      key,
+      kind: "recurring",
+      dailyLogin: false,
+      picture: null,
+      opensAndCloses: schedule.type === "windows",
+    };
   });
 }
 

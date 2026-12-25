@@ -31,6 +31,8 @@ export interface HourglassEvent {
   /** Address of the event's own picture. Recurring events have none, they use the site's files. */
   picture: string | null;
   description?: string;
+  /** A recurring event that is only open at certain times, so it ends and starts again instead of resetting. */
+  opensAndCloses?: boolean;
 }
 
 export interface Period {

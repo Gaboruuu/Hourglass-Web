@@ -10,7 +10,7 @@ import { LoadStatus } from "@/components/LoadStatus";
 import { gameIcon } from "@/data/art";
 import { GAME_NAMES } from "@/data/games";
 import { moreFromGame } from "@/domain/cards";
-import { formatFullDate, hasStarted, progress, REGIONS } from "@/domain/time";
+import { formatFullDate, hasStarted, isClosed, isReset, progress, REGIONS } from "@/domain/time";
 import type { HourglassEvent } from "@/domain/types";
 import { useBackToList } from "@/state/navigation";
 import { usePageData } from "@/state/page";
@@ -81,7 +81,11 @@ function Details({ event }: { event: HourglassEvent }) {
   return (
     <>
       <article>
-        <EventPicture event={event} className={styles.picture} eager />
+        <EventPicture
+          event={event}
+          className={`${styles.picture} ${isClosed(event, now) ? styles.closed : ""}`}
+          eager
+        />
         <div className={styles.columns}>
           <div>
             <div className={styles.game}>
@@ -137,7 +141,7 @@ function Times({ event }: { event: HourglassEvent }) {
       <dl>
         <dt>{hasStarted(event, now) ? "Started" : "Starts"}</dt>
         <dd>{formatFullDate(event.start)}</dd>
-        <dt>{ended ? "Ended" : event.kind === "recurring" ? "Resets" : "Ends"}</dt>
+        <dt>{ended ? "Ended" : isReset(event) ? "Resets" : "Ends"}</dt>
         <dd>{formatFullDate(event.end)}</dd>
         <dt>Server</dt>
         <dd>{REGIONS[region].name}</dd>

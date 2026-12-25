@@ -70,8 +70,13 @@
 }
 
 /* The button stays clear, so undoing is easy to find */
-.done > :not(button) {
+.done > :not(button),
+.closed > * {
   opacity: 0.55;
+}
+
+.closed img {
+  filter: grayscale(1);
 }
 
 .done h3 {

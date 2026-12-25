@@ -157,12 +157,14 @@
   bottom: 10px;
 }
 
-/* Fades everything except the button, so undoing stays easy to find */
-.done :is(.background, .corners, .text) {
+/* Fades everything except the button, so undoing stays easy to find. A closed event also keeps its tags clear */
+.done :is(.background, .corners, .text),
+.closed :is(.background, .text) {
   opacity: 0.55;
 }
 
-.done .background img {
+.done .background img,
+.closed .background img {
   filter: grayscale(1);
 }
 

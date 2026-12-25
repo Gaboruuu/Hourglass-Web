@@ -1,11 +1,11 @@
-import { formatCountdown, hasStarted, nextMoment, urgency } from "@/domain/time";
+import { formatCountdown, hasStarted, isReset, nextMoment, urgency } from "@/domain/time";
 import type { HourglassEvent } from "@/domain/types";
 import { useNow } from "@/state/useNow";
 import styles from "./Countdown.module.css";
 
 export function countdownLabel(event: HourglassEvent, now: number): string {
   if (!hasStarted(event, now)) return "Starts in";
-  return event.kind === "recurring" ? "Resets in" : "Ends in";
+  return isReset(event) ? "Resets in" : "Ends in";
 }
 
 /** Time left in days and hours, in the colour of its urgency. */

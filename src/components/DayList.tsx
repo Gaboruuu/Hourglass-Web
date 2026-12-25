@@ -1,7 +1,7 @@
 import { gameIcon } from "@/data/art";
 import { GAME_NAMES } from "@/data/games";
 import { groupByDay } from "@/domain/filters";
-import { formatDay, formatWeekday, hasStarted, startOfLocalDay } from "@/domain/time";
+import { formatDay, formatWeekday, hasStarted, isClosed, startOfLocalDay } from "@/domain/time";
 import type { HourglassEvent } from "@/domain/types";
 import { usePageData } from "@/state/page";
 import { Countdown, countdownLabel } from "./Countdown";
@@ -21,7 +21,10 @@ export function DayList({ events }: { events: readonly HourglassEvent[] }) {
       </div>
       <div className={styles.events}>
         {events.map((event) => (
-          <article key={event.key} className={done.has(event.key) ? styles.done : undefined}>
+          <article
+            key={event.key}
+            className={done.has(event.key) ? styles.done : isClosed(event, now) ? styles.closed : undefined}
+          >
             <img src={gameIcon(event.game)} alt={GAME_NAMES[event.game]} width={34} height={34} />
             <div>
               <h3>

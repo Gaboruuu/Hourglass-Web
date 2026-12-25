@@ -1,5 +1,5 @@
 import { openEvents, pickBanner } from "./priority";
-import { DAY, formatTimeLeft, hasStarted } from "./time";
+import { DAY, formatTimeLeft, hasStarted, isReset } from "./time";
 import type { HourglassEvent } from "./types";
 
 export interface Summary {
@@ -22,7 +22,7 @@ export function summarize(events: readonly HourglassEvent[], done: ReadonlySet<s
     };
   }
 
-  const verb = first.kind === "recurring" ? "resets" : "ends";
+  const verb = isReset(first) ? "resets" : "ends";
   const text: Summary["text"] = [first, ` ${verb} first, in ${formatTimeLeft(first.end - now)}.`];
 
   const banner = pickBanner(events, done, now);
@@ -37,6 +37,6 @@ export function summarize(events: readonly HourglassEvent[], done: ReadonlySet<s
 function weekTitle(thisWeek: HourglassEvent[]): string {
   if (!thisWeek.length) return "Nothing ends this week";
   const one = thisWeek.length === 1;
-  const verb = thisWeek.every((event) => event.kind === "recurring") ? "reset" : "end";
+  const verb = thisWeek.every(isReset) ? "reset" : "end";
   return `${thisWeek.length} ${one ? "event" : "events"} ${verb}${one ? "s" : ""} this week`;
 }

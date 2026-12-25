@@ -1,6 +1,6 @@
 import { gameIcon } from "@/data/art";
 import { GAME_NAMES } from "@/data/games";
-import { formatDay, hasStarted } from "@/domain/time";
+import { formatDay, hasStarted, isClosed } from "@/domain/time";
 import type { HourglassEvent } from "@/domain/types";
 import { usePageData } from "@/state/page";
 import { Countdown, countdownLabel, TickingCountdown } from "./Countdown";
@@ -65,9 +65,9 @@ export function DeadlineCard({ event }: { event: HourglassEvent }) {
 /** A picture card in the groups. */
 export function EventCard({ event }: { event: HourglassEvent }) {
   const { now, done } = usePageData();
-  const isDone = done.has(event.key);
+  const look = done.has(event.key) ? styles.done : isClosed(event, now) ? styles.closed : "";
   return (
-    <article className={`${styles.onPicture} ${styles.card} ${isDone ? styles.done : ""}`}>
+    <article className={`${styles.onPicture} ${styles.card} ${look}`}>
       <EventPicture event={event} className={styles.background} />
       <div className={styles.corners}>
         <GameIcon event={event} named />

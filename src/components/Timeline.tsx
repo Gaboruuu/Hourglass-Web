@@ -2,7 +2,7 @@ import { type CSSProperties, useRef } from "react";
 import { gameIcon } from "@/data/art";
 import { GAME_NAMES } from "@/data/games";
 import { groupByGame } from "@/domain/filters";
-import { formatDay, hasStarted, localMondays } from "@/domain/time";
+import { formatDay, hasStarted, isClosed, localMondays } from "@/domain/time";
 import { placeLabel, positionIn, spreadOut, timelineRange } from "@/domain/timeline";
 import type { HourglassEvent, Period } from "@/domain/types";
 import { usePageData } from "@/state/page";
@@ -21,7 +21,8 @@ const DATE_WIDTH = 58;
 const TODAY_HALF = 34;
 
 /** A bit more than a label really needs: the countdown and spacing, plus wide letters at 13px. */
-const labelWidth = (event: HourglassEvent) => 80 + event.name.length * 7.6;
+const labelWidth = (event: HourglassEvent, now: number) =>
+  80 + event.name.length * 7.6 + (hasStarted(event, now) ? 0 : 58);
 
 const at = (left: number): CSSProperties => ({ left });
 
@@ -101,7 +102,7 @@ function Row({ event, range, width }: { event: HourglassEvent; range: Period; wi
     // The bar's border
     pictureWidth: pictureWidth + 2,
     plotWidth: width,
-    labelWidth: labelWidth(event),
+    labelWidth: labelWidth(event, now),
   });
   const wrapWidth =
     place === "wrapOver"
@@ -114,6 +115,7 @@ function Row({ event, range, width }: { event: HourglassEvent; range: Period; wi
   const classes = [
     styles.bar,
     !hasStarted(event, now) && styles.upcoming,
+    isClosed(event, now) && styles.closed,
     done.has(event.key) && styles.done,
     // A straight edge where the event goes on outside the timeline
     event.start < range.start && styles.startsBefore,
@@ -138,8 +140,10 @@ function Row({ event, range, width }: { event: HourglassEvent; range: Period; wi
           <h3>{event.name}</h3>
           <span className={styles.hidden}>
             {GAME_NAMES[event.game]}, {dates}. {done.has(event.key) && "Done. "}
-            {countdownLabel(event, now)}
+            {hasStarted(event, now) && countdownLabel(event, now)}
           </span>
+          {/* Otherwise it looks like the time left */}
+          {!hasStarted(event, now) && <span className={styles.starts}>{countdownLabel(event, now)}</span>}
           <Countdown event={event} now={now} />
         </div>
       </EventLink>
