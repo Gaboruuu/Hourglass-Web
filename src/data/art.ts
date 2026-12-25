@@ -26,17 +26,17 @@ export interface Crop {
 }
 
 /**
- * Game8 puts these games' pictures in a frame, with a logo at the top left and the event's name along the bottom.
+ * The database pictures of these games have a frame, a logo at the top left and the event's name along the bottom.
  * The name would show behind our own title.
  */
-const GAME8_CROPS: Partial<Record<GameId, Crop>> = {
+const DATABASE_PICTURE_CROPS: Partial<Record<GameId, Crop>> = {
   zzz: { top: 0.09, bottom: 0.4, side: 0.04, focus: 0.75 },
   wuwa: { top: 0.05, bottom: 0.31, side: 0.03, focus: 0.58 },
   hsr: { top: 0.02, bottom: 0.24, side: 0.01, focus: 0.5 },
 };
 
 export const cropFor = (event: HourglassEvent, url: string) =>
-  url === event.picture ? GAME8_CROPS[event.game] : undefined;
+  url === event.picture ? DATABASE_PICTURE_CROPS[event.game] : undefined;
 
 export const gameIcon = (game: GameId) => `/art/games/${game}.webp`;
 

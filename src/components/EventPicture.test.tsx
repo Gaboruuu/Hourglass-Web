@@ -25,7 +25,7 @@ test("shows the backup when the event has no picture", () => {
   expect(picture(container)).toBe("/art/backups/wuwa.webp");
 });
 
-test("cuts the text off the bottom of a Game8 picture, but not off our own", () => {
+test("cuts the text off the bottom of a database picture, but not off our own", () => {
   const event = makeEvent({ picture: REMOTE, game: "zzz" });
   expect(cropFor(event, REMOTE)?.bottom).toBeGreaterThan(0);
   expect(cropFor(event, "/art/backups/zzz.webp")).toBeUndefined();

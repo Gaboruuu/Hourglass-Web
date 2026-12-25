@@ -30,7 +30,7 @@ Needs Node 24 (`.nvmrc`): `nvm use 24.24.0`.
 - Events load once in `EventsProvider`; `useEvents()` gives the raw list and load status. Tests must mock `fetch`, never call the real backend.
 - Filters and view live in the address (`useFilters()`); region, theme, sidebar size and done events in `localStorage`. `Layout` builds the events once, pages read them with `usePageData()`.
 - Hash routes (`/#/event/359`), because GitHub Pages can't route paths.
-- Pictures: always use `EventPicture`. Limited events load `background_url` from Game8 until the pictures are hosted by us (HG-79); the switch and the backups are in `src/data/art.ts`. `GAME8_CROPS` there cuts off Game8's logo, frame and text. Files in `public/art/` come from `python scripts/prepare-art.py`.
+- Pictures: always use `EventPicture`. Limited events load `background_url` from the database until the pictures are hosted by us (HG-79); the switch and the backups are in `src/data/art.ts`. `DATABASE_PICTURE_CROPS` there cuts off their logo, frame and text. Files in `public/art/` come from `python scripts/prepare-art.py`.
 - `localStorage` can be blocked: use `readStorage` and `writeStorage`.
 - TypeScript stays at 6.0 until `typescript-eslint` supports newer versions.
 - `VITE_` variables end up in the public site. Never put a secret in one.
