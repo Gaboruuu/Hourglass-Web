@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.local
+.env
+*.log
+.DS_Store
+.claude/
+
+# Plans and design files, kept on the maintainer's computer only
+docs/
+design/
