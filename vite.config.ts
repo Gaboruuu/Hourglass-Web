@@ -10,8 +10,22 @@ export default defineConfig({
   // The backend's CORS list names this exact address, so fail instead of moving to another port
   server: { port: 5173, strictPort: true },
   test: {
-    environment: "jsdom",
-    setupFiles: "./src/test/setup.ts",
     restoreMocks: true,
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "ui",
+          include: ["src/**/*.test.tsx"],
+          environment: "jsdom",
+          setupFiles: "./src/test/setup.ts",
+        },
+      },
+      // Date bugs often show up only in some timezones, so the logic tests run once per visitor timezone
+      ...["Europe/Bucharest", "America/New_York", "Asia/Tokyo"].map((timezone) => ({
+        extends: true as const,
+        test: { name: timezone, include: ["src/**/*.test.ts"], env: { TZ: timezone } },
+      })),
+    ],
   },
 });
