@@ -11,12 +11,14 @@ export default defineConfig({
   server: { port: 5173, strictPort: true },
   test: {
     restoreMocks: true,
+    unstubGlobals: true,
     projects: [
       {
         extends: true,
         test: {
           name: "ui",
-          include: ["src/**/*.test.tsx"],
+          include: ["src/**/*.test.{ts,tsx}"],
+          exclude: ["src/domain/**"],
           environment: "jsdom",
           setupFiles: "./src/test/setup.ts",
         },
@@ -24,7 +26,7 @@ export default defineConfig({
       // Date bugs often show up only in some timezones, so the logic tests run once per visitor timezone
       ...["Europe/Bucharest", "America/New_York", "Asia/Tokyo"].map((timezone) => ({
         extends: true as const,
-        test: { name: timezone, include: ["src/**/*.test.ts"], env: { TZ: timezone } },
+        test: { name: timezone, include: ["src/domain/**/*.test.ts"], env: { TZ: timezone } },
       })),
     ],
   },

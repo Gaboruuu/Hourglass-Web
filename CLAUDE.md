@@ -26,7 +26,8 @@ Needs Node 24 (`.nvmrc`): `nvm use 24.24.0`.
 - The theme is `data-theme` on `<html>`, saved as `hourglass-theme`. The inline script in `index.html` uses the same key: change both together.
 - `src/domain/` holds all date and event rules: no React, and never read the clock there. Pass `now` in.
 - Dates: server times are calculated in UTC from `REGIONS`. Only the "visitor's own timezone" functions in `time.ts` may use local time.
-- Logic tests (`*.test.ts`) run once per visitor timezone (Bucharest, New York, Tokyo). Component tests are `*.test.tsx`.
+- Tests in `src/domain/` run once per visitor timezone (Bucharest, New York, Tokyo). All other tests run once, in jsdom.
+- Events load once in `EventsProvider`; read them with `useEvents()`. Tests must mock `fetch`, never call the real backend.
 - Hash routes (`/#/event/359`), because GitHub Pages can't route paths.
 - `localStorage` can be blocked: always wrap it in `try`.
 - TypeScript stays at 6.0 until `typescript-eslint` supports newer versions.
