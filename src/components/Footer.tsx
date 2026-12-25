@@ -5,13 +5,15 @@ import { Logo } from "./Logo";
 
 const PORTFOLIO = "https://gaborgabriel.com";
 const GITHUB = "https://github.com/Gaboruuu";
+/** Put the store address here when the app is published. Until then the footer says "coming soon". */
+const GOOGLE_PLAY: string | null = null;
 
-const COLUMNS = [
+const COLUMNS: { title: string; links: { name: string; url: string | null }[] }[] = [
   {
     title: "Hourglass",
     links: [
       { name: "About the project", url: `${PORTFOLIO}/projects/hourglass` },
-      { name: "Mobile app code", url: `${GITHUB}/Hourglass` },
+      { name: "Google Play", url: GOOGLE_PLAY },
     ],
   },
   {
@@ -51,10 +53,14 @@ export function Footer() {
               <h2>{title}</h2>
               <ul>
                 {links.map(({ name, url }) => (
-                  <li key={url}>
-                    <a href={url} target="_blank" rel="noopener">
-                      {name}
-                    </a>
+                  <li key={name}>
+                    {url ? (
+                      <a href={url} target="_blank" rel="noopener">
+                        {name}
+                      </a>
+                    ) : (
+                      <span>{name} (coming soon)</span>
+                    )}
                   </li>
                 ))}
               </ul>

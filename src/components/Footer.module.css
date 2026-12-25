@@ -35,7 +35,7 @@
   list-style: none;
 }
 
-.footer li a {
+.footer li > * {
   display: inline-block;
   padding: 4px 0;
   color: var(--text-muted);
