@@ -1,0 +1,32 @@
+.summary {
+  margin: 4px 0 24px;
+  color: var(--text-muted);
+}
+
+.group {
+  margin-bottom: 28px;
+}
+
+.group ul {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.group li > :last-child {
+  flex-shrink: 0;
+}
+
+.muted {
+  color: var(--text-muted);
+}

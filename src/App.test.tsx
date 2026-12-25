@@ -1,8 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, test, vi } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import { App } from "@/App";
 import { THEME_KEY } from "@/state/theme";
+
+// These tests are about the frame around the page, so the events never arrive
+beforeEach(() => {
+  vi.stubGlobal("fetch", () => new Promise(() => {}));
+});
 
 test("shows the events page", () => {
   render(<App />);
