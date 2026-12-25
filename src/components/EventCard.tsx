@@ -6,6 +6,7 @@ import { usePageData } from "@/state/page";
 import { Countdown, countdownLabel, TickingCountdown } from "./Countdown";
 import { DoneButton } from "./DoneButton";
 import styles from "./EventCard.module.css";
+import { EventLink } from "./EventLink";
 import { EventPicture } from "./EventPicture";
 import { EventTags } from "./EventTags";
 
@@ -25,7 +26,11 @@ export function BannerCard({ event }: { event: HourglassEvent }) {
           <span>{GAME_NAMES[event.game]}</span>
           <EventTags event={event} />
         </div>
-        <h2>{event.name}</h2>
+        <h2>
+          <EventLink event={event} cover>
+            {event.name}
+          </EventLink>
+        </h2>
         <p className={styles.muted}>{countdownLabel(event, now)}</p>
         <p className={styles.big}>
           <TickingCountdown event={event} />
@@ -43,7 +48,11 @@ export function DeadlineCard({ event }: { event: HourglassEvent }) {
     <article className={styles.deadline}>
       <EventPicture event={event} className={styles.thumbnail} eager />
       <div>
-        <h3>{event.name}</h3>
+        <h3>
+          <EventLink event={event} cover>
+            {event.name}
+          </EventLink>
+        </h3>
         <p>
           <span className={styles.muted}>{countdownLabel(event, now)}</span> <Countdown event={event} now={now} />
         </p>
@@ -65,7 +74,11 @@ export function EventCard({ event }: { event: HourglassEvent }) {
         <EventTags event={event} />
       </div>
       <div className={styles.text}>
-        <h3>{event.name}</h3>
+        <h3>
+          <EventLink event={event} cover>
+            {event.name}
+          </EventLink>
+        </h3>
         <p>
           <span className={styles.muted}>{countdownLabel(event, now)}</span> <Countdown event={event} now={now} />
         </p>

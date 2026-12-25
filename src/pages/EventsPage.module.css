@@ -16,9 +16,13 @@
   color: var(--text-muted);
 }
 
-.summary strong {
+.summary a {
   color: var(--primary);
   font-weight: 500;
+}
+
+.summary a:hover {
+  text-decoration: underline;
 }
 
 .clear {

@@ -24,3 +24,14 @@ export function arrangeCards(
   const rest = events.filter((event) => event !== banner && !next.includes(event));
   return { banner, next, groups: groupByDeadline(rest, done, now) };
 }
+
+/** For the bottom of a details page: the next deadlines of the same game. */
+export const moreFromGame = (
+  events: readonly HourglassEvent[],
+  event: HourglassEvent,
+  done: ReadonlySet<string>,
+  now: number,
+) =>
+  openEvents(events, done, now)
+    .filter((other) => other.game === event.game && other.id !== event.id)
+    .slice(0, 3);

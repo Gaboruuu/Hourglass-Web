@@ -33,10 +33,25 @@
   background: linear-gradient(transparent 22%, var(--picture-shade) 88%);
 }
 
+/* Above the picture. Not positioned, so the link in it can cover the whole card */
 .onPicture .text {
-  position: relative;
+  z-index: 1;
   width: 100%;
   min-width: 0;
+}
+
+.onPicture:has(a:hover) h2,
+.onPicture:has(a:hover) h3 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.done:has(a:hover) h3 {
+  text-decoration: underline line-through;
+}
+
+.deadline:has(a:hover) {
+  border-color: var(--primary);
 }
 
 .onPicture .muted {
@@ -158,6 +173,7 @@
 /* Next deadlines */
 
 .deadline {
+  position: relative;
   display: grid;
   grid-template-columns: 86px minmax(0, 1fr) auto;
   align-items: center;

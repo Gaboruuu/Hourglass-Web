@@ -6,6 +6,7 @@ import { MINUTE } from "@/domain/time";
 import { useDone } from "@/state/done";
 import { useEvents } from "@/state/events";
 import { useFilters } from "@/state/filters";
+import { useScrollAndFocus } from "@/state/navigation";
 import type { PageData } from "@/state/page";
 import { useRegion, useSidebarCollapsed } from "@/state/settings";
 import { useTheme } from "@/state/theme";
@@ -28,6 +29,7 @@ export function Layout() {
   const { done, toggleDone } = useDone();
   const [sheetOpen, setSheetOpen] = useState(false);
   const main = useRef<HTMLElement>(null);
+  useScrollAndFocus(main);
   const now = useNow(MINUTE);
   const events = useMemo(() => (saved ? buildEvents(saved.events, region, now) : null), [saved, region, now]);
 
@@ -44,7 +46,7 @@ export function Layout() {
     <>
       {/* A normal skip link would change the hash, which is the page address here */}
       <button type="button" className={styles.skip} onClick={() => main.current?.focus()}>
-        Skip to events
+        Skip to content
       </button>
       <header className={styles.bar}>
         <Logo />
@@ -67,7 +69,7 @@ export function Layout() {
         <Sidebar {...controls} collapsed={collapsed} onCollapsedChange={setCollapsed} />
         <div className={styles.page}>
           <main ref={main} className={styles.main} tabIndex={-1}>
-            <Outlet context={{ events, now, done, toggleDone } satisfies PageData} />
+            <Outlet context={{ events, region, now, done, toggleDone } satisfies PageData} />
           </main>
           <Footer />
         </div>

@@ -6,6 +6,9 @@ import type { GameId, HourglassEvent } from "@/domain/types";
  */
 const USE_DATABASE_PICTURES = true;
 
+/** Events whose database picture has another site's name all over it, where a crop doesn't help. They get the backup. */
+const UNUSABLE_PICTURES: readonly string[] = ["90386"];
+
 /** For limited events without a picture, or when it doesn't load. */
 const BACKUPS: Record<GameId, string> = {
   gi: "/art/backups/gi.webp",
@@ -44,5 +47,6 @@ export const gameIcon = (game: GameId) => `/art/games/${game}.webp`;
 export function eventPictures(event: HourglassEvent): string[] {
   if (event.kind === "recurring") return [`/art/recurring/${event.id}.webp`];
   const backup = BACKUPS[event.game];
-  return USE_DATABASE_PICTURES && event.picture ? [event.picture, backup] : [backup];
+  const usable = USE_DATABASE_PICTURES && !UNUSABLE_PICTURES.includes(event.id);
+  return usable && event.picture ? [event.picture, backup] : [backup];
 }

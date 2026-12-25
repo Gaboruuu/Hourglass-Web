@@ -1,7 +1,8 @@
 import { useMemo } from "react";
-import { createSearchParams, useNavigate, useSearchParams } from "react-router";
+import { createSearchParams, useLocation, useNavigate } from "react-router";
 import { GAMES } from "@/data/games";
 import type { Filters } from "@/domain/filters";
+import { useOpenedFrom } from "./navigation";
 
 export type View = "cards" | "timeline";
 
@@ -33,15 +34,21 @@ export function writeAddress(filters: Filters, view: View): string {
   }).toString();
 }
 
-/** The filters and view live in the address, so a filtered page can be reloaded and shared. */
+/**
+ * The filters and view live in the address, so a filtered page can be reloaded and shared.
+ * On a details page they are the ones of the list it was opened from, and changing one goes back to the list.
+ */
 export function useFilters() {
-  const [params] = useSearchParams();
+  const { pathname, search } = useLocation();
+  const onList = pathname === "/";
+  const openedFrom = useOpenedFrom();
   const navigate = useNavigate();
-  const { filters, view } = useMemo(() => readAddress(params), [params]);
+  const list = onList ? search : (openedFrom?.list ?? "");
+  const { filters, view } = useMemo(() => readAddress(new URLSearchParams(list)), [list]);
 
   // Replaces the address, so Back leaves the page instead of undoing filters one by one
   const go = (nextFilters: Filters, nextView: View) =>
-    void navigate({ pathname: "/", search: writeAddress(nextFilters, nextView) }, { replace: true });
+    void navigate({ pathname: "/", search: writeAddress(nextFilters, nextView) }, { replace: onList });
 
   return {
     filters,

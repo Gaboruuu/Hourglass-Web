@@ -7,6 +7,7 @@ import { usePageData } from "@/state/page";
 import { Countdown, countdownLabel } from "./Countdown";
 import styles from "./DayList.module.css";
 import { DoneButton } from "./DoneButton";
+import { EventLink } from "./EventLink";
 
 /** The phone's timeline: every event on the day it ends, or the day it starts if it's upcoming. */
 export function DayList({ events }: { events: readonly HourglassEvent[] }) {
@@ -23,7 +24,11 @@ export function DayList({ events }: { events: readonly HourglassEvent[] }) {
           <article key={event.key} className={done.has(event.key) ? styles.done : undefined}>
             <img src={gameIcon(event.game)} alt={GAME_NAMES[event.game]} width={34} height={34} />
             <div>
-              <h3>{event.name}</h3>
+              <h3>
+                <EventLink event={event} cover>
+                  {event.name}
+                </EventLink>
+              </h3>
               <p>
                 <span>{countdownLabel(event, now)}</span> <Countdown event={event} now={now} />
               </p>

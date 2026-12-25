@@ -182,6 +182,6 @@ test("everything still works when storage is blocked", async () => {
 test("the skip button moves the keyboard to the events", async () => {
   const user = userEvent.setup();
   await open();
-  await user.click(screen.getByRole("button", { name: "Skip to events" }));
+  await user.click(screen.getByRole("button", { name: "Skip to content" }));
   expect(screen.getByRole("main")).toHaveFocus();
 });

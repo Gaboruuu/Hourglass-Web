@@ -30,8 +30,10 @@ Needs Node 24 (`.nvmrc`): `nvm use 24.24.0`.
 - Events load once in `EventsProvider`; `useEvents()` gives the raw list and load status. Tests must mock `fetch`, never call the real backend.
 - Filters and view live in the address (`useFilters()`); region, theme, sidebar size, timeline grouping and done events in `localStorage`. `Layout` builds the events once, pages read them with `usePageData()`.
 - Phone layout is 800px and below, in every stylesheet and in `EventsPage` (which shows `DayList` instead of `Timeline`).
+- Links to an event: always use `EventLink`. It passes the list's filters on in the history, not in the event's address, so Back works and shared links stay short (`src/state/navigation.ts`, which also restores scroll and focus).
+- An event that isn't in the list (ended, old link) is loaded alone by `useEvent()`.
 - Hash routes (`/#/event/359`), because GitHub Pages can't route paths.
-- Pictures: always use `EventPicture`. Limited events load `background_url` from the database until the pictures are hosted by us (HG-79); the switch and the backups are in `src/data/art.ts`. `DATABASE_PICTURE_CROPS` there cuts off their logo, frame and text. Files in `public/art/` come from `python scripts/prepare-art.py`.
+- Pictures: always use `EventPicture`. Limited events load `background_url` from the database until the pictures are hosted by us (HG-79); the switch and the backups are in `src/data/art.ts`. `DATABASE_PICTURE_CROPS` there cuts off their logo, frame and text. `UNUSABLE_PICTURES` lists events that always get the backup. Files in `public/art/` come from `python scripts/prepare-art.py`.
 - `localStorage` can be blocked: use `readStorage` and `writeStorage`.
 - TypeScript stays at 6.0 until `typescript-eslint` supports newer versions.
 - `VITE_` variables end up in the public site. Never put a secret in one.

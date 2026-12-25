@@ -20,6 +20,10 @@ test("shows the event's own picture, then the backup when it doesn't load", () =
   expect(container.querySelector("img")).toBeNull();
 });
 
+test("never shows a picture with another site's name on it", () => {
+  expect(eventPictures(makeEvent({ id: "90386", picture: REMOTE, game: "zzz" }))).toEqual(["/art/backups/zzz.webp"]);
+});
+
 test("shows the backup when the event has no picture", () => {
   const { container } = render(<EventPicture event={makeEvent({ picture: null, game: "wuwa" })} />);
   expect(picture(container)).toBe("/art/backups/wuwa.webp");

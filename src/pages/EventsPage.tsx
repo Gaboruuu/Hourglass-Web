@@ -1,5 +1,6 @@
 import { CardsView } from "@/components/CardsView";
 import { DayList } from "@/components/DayList";
+import { EventLink } from "@/components/EventLink";
 import { LoadStatus } from "@/components/LoadStatus";
 import { SearchField } from "@/components/SearchField";
 import { Timeline } from "@/components/Timeline";
@@ -26,7 +27,13 @@ export function EventsPage() {
           {summary && (
             <p className={styles.summary}>
               {summary.text.map((part) =>
-                typeof part === "string" ? part : <strong key={part.key}>{part.name}</strong>,
+                typeof part === "string" ? (
+                  part
+                ) : (
+                  <EventLink key={part.key} event={part}>
+                    {part.name}
+                  </EventLink>
+                ),
               )}
             </p>
           )}

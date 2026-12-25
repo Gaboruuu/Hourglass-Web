@@ -17,28 +17,43 @@ export interface SavedEvents {
 /** An error that would only happen again, so it isn't retried. */
 class FinalError extends Error {}
 
+class NotFoundError extends FinalError {}
+
 /** Loads all events, with one retry. Rejects when both tries fail or `signal` aborts. */
-export async function fetchEvents(signal: AbortSignal): Promise<ApiEvent[]> {
+export const fetchEvents = (signal: AbortSignal) => load("/api/events", signal, parseEvents);
+
+/** Loads one event, also when it has ended. Null if it doesn't exist. */
+export async function fetchEvent(id: string, signal: AbortSignal): Promise<ApiEvent | null> {
   try {
-    return await request(signal);
+    return await load(`/api/events/id/${id}`, signal, (data) => parseEvents([data])[0] ?? null);
+  } catch (error) {
+    if (error instanceof NotFoundError) return null;
+    throw error;
+  }
+}
+
+async function load<T>(path: string, signal: AbortSignal, parse: (data: unknown) => T): Promise<T> {
+  try {
+    return parse(await request(path, signal));
   } catch (error) {
     const timedOut = error instanceof DOMException && error.name === "TimeoutError";
     if (signal.aborted || timedOut || error instanceof FinalError) throw error;
   }
   await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY));
-  return request(signal);
+  return parse(await request(path, signal));
 }
 
-async function request(signal: AbortSignal): Promise<ApiEvent[]> {
-  const response = await fetch(`${API_URL}/api/events`, {
+async function request(path: string, signal: AbortSignal): Promise<unknown> {
+  const response = await fetch(`${API_URL}${path}`, {
     signal: AbortSignal.any([signal, AbortSignal.timeout(TIMEOUT)]),
   });
   if (!response.ok) {
+    if (response.status === 404) throw new NotFoundError("The backend doesn't have it");
     const message = `The backend answered ${response.status}`;
     // 4xx includes 429 (too many requests), where a retry makes it worse
     throw response.status < 500 ? new FinalError(message) : new Error(message);
   }
-  return parseEvents(await response.json());
+  return response.json();
 }
 
 /** Keeps the valid events. Throws if there are none in a filled list, because then the format changed. */

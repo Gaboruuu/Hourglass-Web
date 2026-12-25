@@ -9,6 +9,7 @@ import { usePageData } from "@/state/page";
 import { useGroupByGame } from "@/state/settings";
 import { useWidth } from "@/state/useWidth";
 import { Countdown, countdownLabel } from "./Countdown";
+import { EventLink } from "./EventLink";
 import { EventPicture } from "./EventPicture";
 import styles from "./Timeline.module.css";
 
@@ -121,7 +122,8 @@ function Row({ event, range, width }: { event: HourglassEvent; range: Period; wi
 
   return (
     <article className={styles.row}>
-      <div
+      <EventLink
+        event={event}
         className={classes.join(" ")}
         style={{ left: start, width: end - start, "--game": `var(--game-${event.game})` } as CSSProperties}
         title={`${event.name}\n${GAME_NAMES[event.game]}, ${dates}`}
@@ -140,7 +142,7 @@ function Row({ event, range, width }: { event: HourglassEvent; range: Period; wi
           </span>
           <Countdown event={event} now={now} />
         </div>
-      </div>
+      </EventLink>
     </article>
   );
 }

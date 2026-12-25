@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { makeApiEvent, respond } from "@/test/makeApiEvent";
-import { CACHE_KEY, fetchEvents, parseEvents, readSavedEvents, saveEvents } from "./events";
+import { CACHE_KEY, fetchEvent, fetchEvents, parseEvents, readSavedEvents, saveEvents } from "./events";
 
 describe("fetchEvents", () => {
   const load = (signal = new AbortController().signal) => fetchEvents(signal);
@@ -86,5 +86,23 @@ describe("saved list", () => {
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(blocked);
     expect(readSavedEvents()).toBeNull();
     expect(() => saveEvents({ savedAt: 1, events: [] })).not.toThrow();
+  });
+});
+
+describe("fetchEvent", () => {
+  const { signal } = new AbortController();
+
+  test("loads one event", async () => {
+    const fetchMock = vi.fn<(url: string) => Promise<Response>>(respond(makeApiEvent()));
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(fetchEvent("359", signal)).resolves.toEqual(makeApiEvent());
+    expect(fetchMock.mock.calls[0]?.[0]).toMatch(/\/api\/events\/id\/359$/);
+  });
+
+  test("is null when it doesn't exist, and an error when the backend has a problem", async () => {
+    vi.stubGlobal("fetch", respond({}, 404));
+    await expect(fetchEvent("1", signal)).resolves.toBeNull();
+    vi.stubGlobal("fetch", respond({}, 429));
+    await expect(fetchEvent("1", signal)).rejects.toThrow("429");
   });
 });

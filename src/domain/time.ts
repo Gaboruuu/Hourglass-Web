@@ -35,6 +35,10 @@ export const hasStarted = (event: HourglassEvent, now: number) => event.start <=
 /** The moment a countdown runs to: the start of an upcoming event, otherwise the end. */
 export const nextMoment = (event: HourglassEvent, now: number) => (hasStarted(event, now) ? event.end : event.start);
 
+/** How much of the event is over, from 0 to 1. */
+export const progress = ({ start, end }: Period, now: number) =>
+  Math.min(1, Math.max(0, (now - start) / (end - start)));
+
 /** Colour level of a countdown. An event that hasn't started is never urgent. */
 export function urgency(event: HourglassEvent, now: number): "urgent" | "soon" | "none" {
   if (!hasStarted(event, now)) return "none";
@@ -77,6 +81,17 @@ export const formatDateTime = (time: number) =>
     weekday: "short",
     day: "numeric",
     month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+/** "Fri 25 Dec 2026, 04:00", for pages that can show an old event. */
+export const formatFullDate = (time: number) =>
+  new Date(time).toLocaleString("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
   });

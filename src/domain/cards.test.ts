@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { makeEvent, NOW } from "@/test/makeEvent";
-import { arrangeCards } from "./cards";
+import { arrangeCards, moreFromGame } from "./cards";
 import { DAY } from "./time";
 
 const list = [1, 2, 3, 4, 5, 6].map((days) =>
@@ -29,4 +29,10 @@ test("a done event leaves the banner and the deadlines, and the next ones move u
 test("has no banner when nothing is left to do", () => {
   expect(arrangeCards([], new Set(), NOW)).toEqual({ banner: undefined, next: [], groups: [] });
   expect(arrangeCards([upcoming], new Set(), NOW).banner).toBeUndefined();
+});
+
+test("shows three more events of the same game that still can be done", () => {
+  const others = [makeEvent({ id: "other", game: "hsr", end: NOW + 1 }), upcoming];
+  const more = moreFromGame([...others, ...list], list[0]!, new Set(["day2@key"]), NOW);
+  expect(ids(more)).toEqual(["day3", "day4", "day5"]);
 });
